@@ -1,0 +1,16 @@
+{
+  "name": "pinwright-local-seo",
+  "description": "Pinwright: a local SEO plugin for agencies serving local businesses.",
+  "owner": {
+    "name": "E3 AI Technologies"
+  },
+  "plugins": [
+    {
+      "name": "pinwright",
+      "source": "./",
+      "description": "Client intake, ten local SEO skills and audit/report agents. Build once, put every client on the map.",
+      "category": "marketing",
+      "tags": ["local-seo", "agency", "google-business-profile"]
+    }
+  ]
+}

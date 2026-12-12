@@ -1,0 +1,98 @@
+# Pinwright — Local SEO for agencies
+
+**Build once. Put every client on the map.**
+
+Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO for local businesses (dentists, plumbers, salons, restaurants, law firms, trades). You set each client up once with a guided intake; every skill then reads that client profile and only asks for what is still missing.
+
+## What's inside
+
+### Setup
+
+| Command                    | What it does                                                                                                                                                                                                                                        |
+| -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `/pinwright:client-intake` | Interviews you for every detail local SEO needs (NAP, categories, GBP, services, areas, competitors, keywords, voice, reviews, access, goals) and saves `pinwright-clients/<client>/profile.md`. Also `list`, `switch <client>`, `update <client>`. |
+
+### The 10 local SEO skills
+
+| #   | Command                          | What it does                                                                           |
+| --- | -------------------------------- | -------------------------------------------------------------------------------------- |
+| 1   | `/pinwright:gbp-optimization`    | Audits the Google Business Profile and drafts description, services, posts, photo list |
+| 2   | `/pinwright:review-replies`      | Writes on-brand replies to reviews (drafts only)                                       |
+| 3   | `/pinwright:local-keywords`      | "Near me", service + city and neighbourhood keywords, clustered and mapped to pages    |
+| 4   | `/pinwright:citations-nap`       | Finds and fixes NAP inconsistencies and missing directory listings                     |
+| 5   | `/pinwright:service-area-pages`  | Plans and writes unique location pages per city / neighbourhood                        |
+| 6   | `/pinwright:local-schema`        | Generates LocalBusiness JSON-LD and checks existing markup                             |
+| 7   | `/pinwright:competitor-analysis` | Map Pack head-to-head with nearby competitors and the gaps to win                      |
+| 8   | `/pinwright:local-link-building` | Local link prospects (chamber, sponsors, press, partners) plus outreach drafts         |
+| 9   | `/pinwright:review-campaigns`    | Compliant review request campaign: link, QR, templates, targets                        |
+| 10  | `/pinwright:rank-tracking`       | Logs Map Pack and local organic rankings over time and explains changes                |
+
+Claude also picks these skills up automatically when you ask in plain words ("reply to these reviews for Bright Smile").
+
+### Agents and workflows
+
+| Name                                                      | What it does                                        |
+| --------------------------------------------------------- | --------------------------------------------------- |
+| `/pinwright:audit` → `pinwright:local-seo-auditor`        | Full scored baseline audit with a 30/60/90-day plan |
+| `pinwright:map-pack-analyst`                              | Rank check + competitor movement + likely causes    |
+| `/pinwright:monthly-report` → `pinwright:client-reporter` | Client-friendly monthly report from the saved work  |
+
+## Install
+
+**Try it for one session** (from the folder that contains `pinwright/`):
+
+```bash
+claude --plugin-dir ./pinwright
+```
+
+**Install it permanently from a local copy** (the folder is also a marketplace):
+
+```bash
+claude plugin marketplace add ./pinwright
+claude plugin install pinwright@pinwright-local-seo
+```
+
+**From GitHub** (no download needed):
+
+```bash
+claude plugin marketplace add ehsanelahizaheer/pinwright
+claude plugin install pinwright@pinwright-local-seo
+```
+
+Inside Claude Code you can do the same with `/plugin marketplace add ehsanelahizaheer/pinwright` and `/plugin install pinwright@pinwright-local-seo`.
+
+Check it with `claude plugin validate ./pinwright`.
+
+## How to use
+
+1. Open Claude Code in an agency work folder (client data is saved in `./pinwright-clients/`).
+2. Run `/pinwright:client-intake` and answer the rounds of questions (Rounds 1-2 are the minimum).
+3. Run `/pinwright:audit` for a baseline, then the skills the audit recommends.
+4. Each month: `/pinwright:monthly-report --refresh-ranks`.
+
+## Client folder
+
+```
+pinwright-clients/
+  _agency.md          agency name, sign-off, brand colour
+  _active             current client slug
+  <client-slug>/
+    profile.md
+    outputs/<skill>/<date>-<topic>.md
+    rankings/rank-log.csv
+    citations/citation-log.csv
+```
+
+Keep this folder private: it holds client data. Add it to `.gitignore` if the work folder is a git repo.
+
+## Data sources
+
+Pinwright works with web search and public pages out of the box. For reliable search volumes, backlinks and localised Map Pack (geo-grid) rankings, connect a data tool such as Semrush, Ahrefs, DataForSEO, BrightLocal or Local Falcon, or upload their exports. Without one, Pinwright labels volumes as not verified and rankings as indicative.
+
+## Safety by design
+
+Pinwright drafts; you decide. It never publishes to a GBP or website, posts review replies, sends emails / SMS / WhatsApp, submits directory forms or pays for listings without your explicit yes for that exact step. Review campaigns are checked against Google's review policy (no gating, no incentives), the FTC review rule (US), TCPA (US SMS) and consent rules for review emails in the EU / Germany.
+
+## License
+
+MIT
