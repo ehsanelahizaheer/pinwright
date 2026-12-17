@@ -12,7 +12,7 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/pinwright:client-intake` | Interviews you for every detail local SEO needs (NAP, categories, GBP, services, areas, competitors, keywords, voice, reviews, access, goals) and saves `pinwright-clients/<client>/profile.md`. Also `list`, `switch <client>`, `update <client>`. |
 
-### The 10 local SEO skills
+### The 11 local SEO skills
 
 | #   | Command                          | What it does                                                                           |
 | --- | -------------------------------- | -------------------------------------------------------------------------------------- |
@@ -26,6 +26,7 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | 8   | `/pinwright:local-link-building` | Local link prospects (chamber, sponsors, press, partners) plus outreach drafts         |
 | 9   | `/pinwright:review-campaigns`    | Compliant review request campaign: link, QR, templates, targets                        |
 | 10  | `/pinwright:rank-tracking`       | Logs Map Pack and local organic rankings over time and explains changes                |
+| 11  | `/pinwright:semantic-page-audit` | Scores a page on 20 semantic SEO checks in six pillars and drafts the fixes            |
 
 Claude also picks these skills up automatically when you ask in plain words ("reply to these reviews for Bright Smile").
 
@@ -36,6 +37,21 @@ Claude also picks these skills up automatically when you ask in plain words ("re
 | `/pinwright:audit` → `pinwright:local-seo-auditor`        | Full scored baseline audit with a 30/60/90-day plan |
 | `pinwright:map-pack-analyst`                              | Rank check + competitor movement + likely causes    |
 | `/pinwright:monthly-report` → `pinwright:client-reporter` | Client-friendly monthly report from the saved work  |
+
+## Semantic page audit
+
+`/pinwright:semantic-page-audit` scores one page in the order that matters most:
+
+| Pillar | Checks | What it asks |
+| ------ | ------ | ------------ |
+| Central Entity | 1-4 | Is the page about one topic, and does it match the GBP categories? |
+| Search Intent | 5-7 | Does the first line say what you do, where, and how to reach you? |
+| Contextual Hierarchy | 8-10 | Do the headings follow the customer's questions: problem, fix, cost, time? |
+| Contextual Bridges | 11-13 | Does it link to the page the customer needs next, and is it linked to? |
+| Entity Attribute Value | 14-17 | Real facts ("we repair shingle and metal roofs in Dallas"), not "best service" |
+| Cost of Retrieval | 18-20 | Schema, broken links, image weight, duplicate content |
+
+Add `--fix` to get a new first line, a reordered outline, fact rewrites and the links to add. The score is Pinwright's own checklist, not a Google metric.
 
 ## Install
 
@@ -67,7 +83,7 @@ Check it with `claude plugin validate ./pinwright`.
 
 1. Open Claude Code in an agency work folder (client data is saved in `./pinwright-clients/`).
 2. Run `/pinwright:client-intake` and answer the rounds of questions (Rounds 1-2 are the minimum).
-3. Run `/pinwright:audit` for a baseline, then the skills the audit recommends.
+3. Run `/pinwright:audit` for a baseline, then the skills the audit recommends. To check one page, run `/pinwright:semantic-page-audit <url>`; start with the homepage.
 4. Each month: `/pinwright:monthly-report --refresh-ranks`.
 
 ## Client folder

@@ -9,6 +9,6 @@ disable-model-invocation: true
 
 1. Read `${CLAUDE_PLUGIN_ROOT}/shared/conventions.md` and load the client (argument, else `pinwright-clients/_active`). If there is no profile, run the client-intake skill first.
 2. Check the fields the audit needs most: canonical NAP, website, GBP link, primary category, priority services, main city and service areas, 3+ competitors, 3-5 main keywords. Ask for any that are missing in one numbered message and save the answers to `profile.md`.
-3. Tell the user in one line what will happen: the `pinwright:local-seo-auditor` agent will research the client's GBP, citations, site, reviews, competitors and indicative rankings, and write a scored audit with a 30/60/90-day plan; it only reads public pages and writes inside `pinwright-clients/`. Ask: "Start the audit?" and wait for yes.
+3. Tell the user in one line what will happen: the `pinwright:local-seo-auditor` agent will research the client's GBP, citations, site, semantic page quality (homepage and top service page), reviews, competitors and indicative rankings, and write a scored audit with a 30/60/90-day plan; it only reads public pages and writes inside `pinwright-clients/`. Ask: "Start the audit?" and wait for yes.
 4. On yes, delegate to the `pinwright:local-seo-auditor` agent with the client slug and today's date.
 5. When it returns, show the overall score, the top 5 actions with the skill for each, the file path, and any missing information it reported. Offer to run the first recommended skill.
