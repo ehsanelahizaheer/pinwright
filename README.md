@@ -12,7 +12,7 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/pinwright:client-intake` | Interviews you for every detail local SEO needs (NAP, categories, GBP, services, areas, competitors, keywords, voice, reviews, access, goals) and saves `pinwright-clients/<client>/profile.md`. Also `list`, `switch <client>`, `update <client>`. |
 
-### The 11 local SEO skills
+### The 12 local SEO skills
 
 | #   | Command                          | What it does                                                                           |
 | --- | -------------------------------- | -------------------------------------------------------------------------------------- |
@@ -27,6 +27,7 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | 9   | `/pinwright:review-campaigns`    | Compliant review request campaign: link, QR, templates, targets                        |
 | 10  | `/pinwright:rank-tracking`       | Logs Map Pack and local organic rankings over time and explains changes                |
 | 11  | `/pinwright:semantic-page-audit` | Scores a page on 20 semantic SEO checks in six pillars and drafts the fixes            |
+| 12  | `/pinwright:gbp-conversion`      | Finds why GBP views don't become calls, drafts photo posts from a folder, plans a calendar |
 
 Claude also picks these skills up automatically when you ask in plain words ("reply to these reviews for Bright Smile").
 
@@ -52,6 +53,20 @@ Claude also picks these skills up automatically when you ask in plain words ("re
 | Cost of Retrieval | 18-20 | Schema, broken links, image weight, duplicate content |
 
 Add `--fix` to get a new first line, a reordered outline, fact rewrites and the links to add. The score is Pinwright's own checklist, not a Google metric.
+
+## GBP conversion: views → calls
+
+`/pinwright:gbp-conversion` works in five modes (`full` runs the first four):
+
+| Mode | What it does |
+| ---- | ------------ |
+| `sync` | Compares the website's services, pages, phone and hours with the GBP and drafts the fixes |
+| `leaks` | Reads the GBP Performance numbers (impressions, calls, website clicks, directions, bookings) and checks 12 common reasons views don't turn into calls |
+| `posts <folder>` | Looks at each photo in a folder, skips unusable ones, matches the rest to services and drafts posts with a CALL / BOOK / LEARN MORE button |
+| `calendar` | 4 or 8 weeks of posts, leak fixes and review pushes, with owners |
+| `publish` | Posts one draft at a time after your yes; without API access it gives a ready-to-paste pack |
+
+Posting through the Google Business Profile API needs approved API access and manager rights on the profile, and post photos must be at a public URL. Pinwright never posts on its own or on a schedule.
 
 ## Install
 
@@ -107,7 +122,7 @@ Pinwright works with web search and public pages out of the box. For reliable se
 
 ## Safety by design
 
-Pinwright drafts; you decide. It never publishes to a GBP or website, posts review replies, sends emails / SMS / WhatsApp, submits directory forms or pays for listings without your explicit yes for that exact step. Review campaigns are checked against Google's review policy (no gating, no incentives), the FTC review rule (US), TCPA (US SMS) and consent rules for review emails in the EU / Germany.
+Pinwright drafts; you decide. It never publishes to a GBP (posts included) or website, posts review replies, sends emails / SMS / WhatsApp, submits directory forms or pays for listings without your explicit yes for that exact step. Review campaigns are checked against Google's review policy (no gating, no incentives), the FTC review rule (US), TCPA (US SMS) and consent rules for review emails in the EU / Germany.
 
 ## License
 

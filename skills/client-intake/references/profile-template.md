@@ -47,6 +47,9 @@ Intake status: {{complete | partial — missing: ...}}
 - Current rating and review count:
 - Photos status (approx. count, last added):
 - Posts activity:
+- Booking / appointment link:
+- Photo folder for GBP posts (path):
+- Performance numbers (last 28 days: impressions, calls, website clicks, directions, bookings, date pulled):
 
 ## 5. Services and products
 

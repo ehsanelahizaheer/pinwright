@@ -1,8 +1,8 @@
 {
   "name": "pinwright",
   "displayName": "Pinwright — Local SEO",
-  "version": "1.1.0",
-  "description": "Local SEO toolkit for agencies: one client intake, eleven local SEO skills (GBP, reviews, keywords, citations, service area pages, schema, competitors, links, review campaigns, rank tracking, semantic page audit) and audit/report agents. Build once, put every client on the map.",
+  "version": "1.2.0",
+  "description": "Local SEO toolkit for agencies: one client intake, twelve local SEO skills (GBP, GBP conversion, reviews, keywords, citations, service area pages, schema, competitors, links, review campaigns, rank tracking, semantic page audit) and audit/report agents. Build once, put every client on the map.",
   "author": {
     "name": "E3 AI Technologies"
   },
@@ -16,7 +16,8 @@
     "reviews",
     "rank-tracking",
     "agency",
-    "semantic-seo"
+    "semantic-seo",
+    "gbp-posts"
   ],
   "homepage": "https://github.com/ehsanelahizaheer/pinwright",
   "repository": "https://github.com/ehsanelahizaheer/pinwright"

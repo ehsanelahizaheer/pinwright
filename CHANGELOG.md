@@ -1,5 +1,17 @@
 # Changelog
 
+## 1.2.0 — 2026-12-17
+
+### Added
+- `/pinwright:gbp-conversion`: turns Google Business Profile views into calls and bookings. Modes: `sync` (website services, pages, phone and hours vs the GBP), `leaks` (GBP Performance funnel plus a 12-point checklist of why views don't become calls), `posts <folder>` (reads each photo, skips ones that break Google's photo rules or need consent, drafts posts with a CALL / BOOK / LEARN MORE button and logs them in `post-log.csv`), `calendar` (4 or 8 weeks of posts, fixes and review pushes) and `publish` (one post at a time after an explicit yes; manual-paste pack without API access).
+- `skills/gbp-conversion/references/gbp-api-notes.md`: what the Business Profile APIs can and cannot do (access approval, OAuth scope, post photos must be URLs, no scheduled publishing, call clicks are not answered calls), with sources.
+
+### Changed
+- `local-seo-auditor`: runs the leak checklist in the GBP section when performance numbers are available.
+- `gbp-optimization`: hands over to `gbp-conversion` for funnel numbers, photo posts and calendars.
+- Client profile template: booking link, photo folder for posts and GBP performance numbers.
+- README, plugin and marketplace descriptions: eleven → twelve skills.
+
 ## 1.1.0 — 2026-12-17
 
 ### Added
