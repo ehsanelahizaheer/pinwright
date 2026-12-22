@@ -8,7 +8,7 @@ All client data lives in the current working directory under `pinwright-clients/
 
 ```
 pinwright-clients/
-  _agency.md                      # agency name, report branding, default sign-off (optional)
+  _agency.md                      # agency name, branding, sign-off, contact, call-to-action link, services we sell (optional)
   _active                         # one line: the slug of the client being worked on
   <client-slug>/
     profile.md                    # the client profile written by client-intake
@@ -23,7 +23,7 @@ pinwright-clients/
 
 1. If the user named a client, use that slug. Otherwise read `pinwright-clients/_active`.
 2. If no client is set, list the folders in `pinwright-clients/` and ask which one, or offer to run `/pinwright:client-intake` for a new client.
-3. If `profile.md` is missing, stop and run the client-intake skill first. Never start skill work on an unknown business.
+3. If `profile.md` is missing, stop and run the client-intake skill first. Never start skill work on an unknown business. One exception: `/pinwright:gbp-audit` in prospect mode creates a short profile with `Intake status: prospect` from public information. Other skills treat a prospect profile as partial and ask for what they need.
 4. Read `profile.md` fully. Check the fields that skill lists under "Needs from profile".
 5. Ask ONLY for the fields that skill needs and that are empty or marked `TBD`. Ask them in one grouped message, numbered, with an example answer for each. Never re-ask a field the profile already holds.
 6. Write any new answers back into `profile.md` under the right heading and update `Last updated`, so the next skill does not ask again.

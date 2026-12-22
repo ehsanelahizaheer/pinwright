@@ -1,0 +1,151 @@
+{
+  "lang": "en",
+  "title": "Google Business Profile check (sample data)",
+  "date": "2026-12-22",
+  "agency": {
+    "name": "E3 AI Technologies",
+    "contact": "hello@example.com · +92 300 0000000",
+    "website": "https://example.com",
+    "brand_color": "#1a73e8",
+    "logo_url": "https://example.com/logo.png",
+    "cta_text": "Book a free 15-minute call",
+    "cta_url": "https://example.com/book"
+  },
+  "business": {
+    "name": "Sample Dental Clinic",
+    "city": "Houston, TX",
+    "category": "Dentist",
+    "gbp_url": "https://maps.google.com/?cid=123"
+  },
+  "score": 54,
+  "grade": "D",
+  "summary": "Customers find you, but three things stop many of them from calling.",
+  "health_card": [
+    {
+      "label": "Rating",
+      "value": "4.9 ★ (41 reviews)",
+      "status": "fix"
+    },
+    {
+      "label": "Open now",
+      "value": "Closed on Saturdays",
+      "status": "fix"
+    },
+    {
+      "label": "CALL NOW",
+      "value": "Phone shows",
+      "status": "pass"
+    },
+    {
+      "label": "Services listed",
+      "value": "3 of 8",
+      "status": "missing"
+    },
+    {
+      "label": "Reviews replied",
+      "value": "2 of last 10",
+      "status": "fix"
+    },
+    {
+      "label": "Photos fresh",
+      "value": "Newest photo: March 2026",
+      "status": "fix"
+    }
+  ],
+  "checks": [
+    {
+      "title": "Missing services",
+      "score": 10,
+      "max": 20,
+      "status": "fix",
+      "found": "Your website lists 8 services. Google shows 3.",
+      "impact": "People searching for implants or whitening don't see that you offer them.",
+      "fix": "Add the 5 missing services with a short description each.",
+      "evidence": [
+        {
+          "text": "Website services page",
+          "source": "https://example.com/services",
+          "date": "2026-12-22"
+        }
+      ]
+    },
+    {
+      "title": "Primary category",
+      "score": 10,
+      "max": 20,
+      "status": "fix",
+      "found": "Your main category is Dentist; the top 3 on the map use Cosmetic dentist.",
+      "impact": "Google matches your profile to fewer of the searches that bring in your best-paying work.",
+      "fix": "Switch the main category and keep Dentist as a second one."
+    },
+    {
+      "title": "Review gaps",
+      "score": 10,
+      "max": 20,
+      "status": "fix",
+      "found": "41 reviews against a map median of 180; 2 of the last 10 have a reply.",
+      "impact": "People compare stars and numbers before they call.",
+      "fix": "A steady review request plan and replies to every review."
+    },
+    {
+      "title": "Competitors",
+      "score": 10,
+      "max": 20,
+      "status": "fix",
+      "found": "You are not in the top 3 on the map for 'dentist houston'.",
+      "impact": "Most calls from the map go to the top 3.",
+      "fix": "Close the services, category and review gaps first."
+    },
+    {
+      "title": "Call blockers",
+      "score": 14,
+      "max": 20,
+      "status": "blocker",
+      "found": "Closed on Saturdays on Google but open on your website; the website button goes to the homepage.",
+      "impact": "Some people think you're closed, others land on a page without a call button.",
+      "fix": "Correct the hours and send the button to the booking page."
+    }
+  ],
+  "competitors": {
+    "keyword": "dentist houston",
+    "note": "Checked from outside Houston, so positions are indicative.",
+    "rows": [
+      {
+        "name": "Sample Dental Clinic",
+        "rating": 4.9,
+        "reviews": 41,
+        "primary_category": "Dentist",
+        "is_client": true
+      },
+      {
+        "name": "Main Street Dental",
+        "rating": 4.8,
+        "reviews": 312,
+        "primary_category": "Cosmetic dentist"
+      }
+    ]
+  },
+  "opportunity": "Main Street Dental has 271 more reviews and lists every service you offer.",
+  "plan": [
+    {
+      "service": "Google Business Profile optimization",
+      "why": "Fixes services, category and call blockers",
+      "type": "core",
+      "price": "$300 one-time"
+    },
+    {
+      "service": "Review campaign",
+      "why": "Closes the review gap at a steady pace",
+      "type": "upsell"
+    }
+  ],
+  "next_30_days": [
+    "Week 1: fix hours and the website button",
+    "Week 2: add the missing services"
+  ],
+  "needs_from_client": [
+    "Manager access to the Google Business Profile",
+    "10 recent photos of your work"
+  ],
+  "disclaimer": "Score from the agency's checklist, not a Google metric. Nobody can guarantee a Google ranking."
+}

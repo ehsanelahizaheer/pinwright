@@ -30,11 +30,12 @@ If the user is in a hurry, Rounds 1 and 2 are the minimum. Mark the profile `par
 
 ## Save
 
-1. Build the slug: business name + city in kebab-case. If the folder exists, ask before overwriting.
+1. Build the slug: business name + city in kebab-case. If the folder exists, ask before overwriting, unless it holds a prospect profile (step 6).
 2. Copy `${CLAUDE_PLUGIN_ROOT}/skills/client-intake/references/profile-template.md` to `pinwright-clients/<slug>/profile.md` and fill it. Keep the exact NAP the client uses publicly; this is the canonical NAP every other skill checks against.
 3. Create `outputs/`, `rankings/` and `citations/` inside the client folder.
 4. Write the slug to `pinwright-clients/_active`.
-5. If `pinwright-clients/_agency.md` does not exist, ask once for the agency name, report sign-off and brand colour, and save it.
+5. If `pinwright-clients/_agency.md` does not exist, ask once for the agency name, report sign-off and brand colour, and save it. The contact line, logo URL, call-to-action link and services the agency sells (for `/pinwright:pitch-report`) are optional; ask for them only when a pitch report is first made.
+6. If the folder already holds a profile with `Intake status: prospect` (made by `/pinwright:gbp-audit`), keep its answers, fill the rest, and change the status to `complete` or `partial`.
 
 ## Finish
 

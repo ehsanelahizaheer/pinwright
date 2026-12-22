@@ -12,7 +12,7 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | -------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `/pinwright:client-intake` | Interviews you for every detail local SEO needs (NAP, categories, GBP, services, areas, competitors, keywords, voice, reviews, access, goals) and saves `pinwright-clients/<client>/profile.md`. Also `list`, `switch <client>`, `update <client>`. |
 
-### The 12 local SEO skills
+### The 14 local SEO skills
 
 | #   | Command                          | What it does                                                                           |
 | --- | -------------------------------- | -------------------------------------------------------------------------------------- |
@@ -28,6 +28,8 @@ Pinwright is a Claude Code plugin for agencies and freelancers who do local SEO 
 | 10  | `/pinwright:rank-tracking`       | Logs Map Pack and local organic rankings over time and explains changes                |
 | 11  | `/pinwright:semantic-page-audit` | Scores a page on 20 semantic SEO checks in six pillars and drafts the fixes            |
 | 12  | `/pinwright:gbp-conversion`      | Finds why GBP views don't become calls, drafts photo posts from a folder, plans a calendar |
+| 13  | `/pinwright:gbp-audit`           | Scores a GBP on five checks plus a "what customers see" card and builds the fix plan; works for prospects too |
+| 14  | `/pinwright:pitch-report`        | Turns the audit into a branded report for the business owner (HTML to print as PDF, plus Markdown) that pitches GBP optimization and the add-ons the findings support |
 
 Claude also picks these skills up automatically when you ask in plain words ("reply to these reviews for Bright Smile").
 
@@ -38,6 +40,22 @@ Claude also picks these skills up automatically when you ask in plain words ("re
 | `/pinwright:audit` → `pinwright:local-seo-auditor`        | Full scored baseline audit with a 30/60/90-day plan |
 | `pinwright:map-pack-analyst`                              | Rank check + competitor movement + likely causes    |
 | `/pinwright:monthly-report` → `pinwright:client-reporter` | Client-friendly monthly report from the saved work  |
+
+## GBP audit and pitch report
+
+`/pinwright:gbp-audit` scores a Google Business Profile out of 100 on five checks, 20 points each:
+
+| Check | What it asks |
+| ----- | ------------ |
+| Missing services | Is every service on the website listed on the profile? |
+| Primary category | Is it the most specific fit, and what do the Map Pack leaders use? |
+| Review gaps | Rating, count and recent pace vs the Map Pack, and are reviews answered? |
+| Competitors | Where does the business trail the top 3 on the map? |
+| Call blockers | Phone, hours, website button, booking link, photos, posts: what stops a call? |
+
+It also fills a "what customers see" card: rating, open now, CALL NOW, services listed, reviews replied, photos fresh. Then it ranks the fixes, drafts the top three and names the skill for each. Give it a business name and city instead of a client to audit a prospect before a sales call (`--prospect`); it saves a short prospect profile.
+
+`/pinwright:pitch-report` turns that audit into a short, branded report the owner can read: score, the card, the five findings in plain words ("what we saw, why it matters, what we will do"), a competitor table, and a plan with GBP optimization as the core offer plus up to three add-ons the findings support (review campaign, citation cleanup, area pages, landing page fixes, rank tracking). It writes self-contained HTML (open it and Print → Save as PDF) and Markdown, in the client's language, right-to-left for Urdu and Arabic. Add your services, prices, logo and booking link to `pinwright-clients/_agency.md`. Every number comes from the audit, and the report never promises rankings. It is a draft: Pinwright does not send it.
 
 ## Semantic page audit
 
@@ -92,20 +110,20 @@ claude plugin install pinwright@pinwright-local-seo
 
 Inside Claude Code you can do the same with `/plugin marketplace add ehsanelahizaheer/pinwright` and `/plugin install pinwright@pinwright-local-seo`.
 
-Check it with `claude plugin validate ./pinwright`.
+Check it with `claude plugin validate ./pinwright`. The report renderer's tests run with `python3 tests/test_render_report.py` (Python 3.9+, standard library only).
 
 ## How to use
 
 1. Open Claude Code in an agency work folder (client data is saved in `./pinwright-clients/`).
 2. Run `/pinwright:client-intake` and answer the rounds of questions (Rounds 1-2 are the minimum).
-3. Run `/pinwright:audit` for a baseline, then the skills the audit recommends. To check one page, run `/pinwright:semantic-page-audit <url>`; start with the homepage.
+3. For a prospect, run `/pinwright:gbp-audit "Business, City"` and then `/pinwright:pitch-report` before the sales call. For a client, run `/pinwright:audit` for a baseline, then the skills the audit recommends. To check one page, run `/pinwright:semantic-page-audit <url>`; start with the homepage.
 4. Each month: `/pinwright:monthly-report --refresh-ranks`.
 
 ## Client folder
 
 ```
 pinwright-clients/
-  _agency.md          agency name, sign-off, brand colour
+  _agency.md          agency name, sign-off, brand colour, services for pitch reports
   _active             current client slug
   <client-slug>/
     profile.md

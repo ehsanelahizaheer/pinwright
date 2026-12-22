@@ -26,8 +26,9 @@ Read `${CLAUDE_PLUGIN_ROOT}/shared/conventions.md`, then load the client profile
    - Website link points to the matching landing page; booking / appointment link set where relevant.
    - NAP matches the canonical NAP in the profile.
 4. **Draft the fixes**: a new description, service descriptions, 4 GBP posts (offer, update, event or tip, social proof) with a call to action, a photo shot list, and 5 FAQ-style questions with answers the client can add to the website.
-5. For the numbers behind "views but no calls", posts drafted from the client's photo folder and a posting calendar, hand over to `/pinwright:gbp-conversion`.
-6. Save and report. Do not edit the live profile. If the user asks you to apply changes and a GBP tool is connected, show each change and wait for a yes per change (see conventions §4).
+5. For a scored five-check audit (missing services, primary category, review gaps, competitors, call blockers), a prospect audit before a sales call, or the data for a client-facing report, use `/pinwright:gbp-audit`; it reuses this step's drafting rules for its fixes.
+6. For the numbers behind "views but no calls", posts drafted from the client's photo folder and a posting calendar, hand over to `/pinwright:gbp-conversion`.
+7. Save and report. Do not edit the live profile. If the user asks you to apply changes and a GBP tool is connected, show each change and wait for a yes per change (see conventions §4).
 
 ## Output template
 
