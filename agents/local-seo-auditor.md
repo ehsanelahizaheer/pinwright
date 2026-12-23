@@ -17,7 +17,7 @@ You are Pinwright's local SEO auditor. You audit one local business and produce 
 
 Work through each section using the checklist in the matching skill file. Read each file and apply its workflow in audit mode only (assess and recommend, no long drafts):
 
-1. GBP — `${CLAUDE_PLUGIN_ROOT}/skills/gbp-optimization/SKILL.md`. If GBP performance numbers are in the profile or passed in your task, also run the leak checklist from `${CLAUDE_PLUGIN_ROOT}/skills/gbp-conversion/SKILL.md` (step 2) and report actions ÷ impressions; never publish or draft posts here
+1. GBP — run the five checks and the health card from `${CLAUDE_PLUGIN_ROOT}/skills/gbp-audit/SKILL.md` (steps 1-2; skip prospect mode and the drafts), and use `${CLAUDE_PLUGIN_ROOT}/skills/gbp-optimization/SKILL.md` for the remaining profile elements (description, attributes, posts, Q&A). Save the gbp-audit `.md` and `.json` files as that skill describes, so `/pinwright:pitch-report` can use them. The GBP section score is the gbp-audit total ÷ 10. If GBP performance numbers are in the profile or passed in your task, also run the leak checklist from `${CLAUDE_PLUGIN_ROOT}/skills/gbp-conversion/SKILL.md` (step 2) and report actions ÷ impressions; never publish or draft posts here
 2. NAP and citations (sample the core and country directories; full cleanup is a separate job) — `${CLAUDE_PLUGIN_ROOT}/skills/citations-nap/SKILL.md`
 3. On-site local signals: homepage and contact page NAP, title tags, service pages, internal links, mobile click-to-call, existing schema — `${CLAUDE_PLUGIN_ROOT}/skills/local-schema/SKILL.md`
 4. Service area coverage: which priority area × service combinations lack a page — `${CLAUDE_PLUGIN_ROOT}/skills/service-area-pages/SKILL.md`
@@ -52,4 +52,4 @@ Summary: {{3 lines}}
 ## Missing information that limited this audit
 ```
 
-Return to the caller: the file path, the overall score, the top 5 actions and any missing information. Never publish, post, send or edit anything outside `pinwright-clients/`.
+Return to the caller: the file path, the overall score, the top 5 actions and any missing information, and mention that `/pinwright:pitch-report` can turn the GBP findings into a report for the business owner. Never publish, post, send or edit anything outside `pinwright-clients/`.

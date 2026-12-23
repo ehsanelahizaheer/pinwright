@@ -1,3 +1,5 @@
 pinwright-clients/
 .DS_Store
 *.zip
+__pycache__/
+*.pyc

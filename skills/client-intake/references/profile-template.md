@@ -3,7 +3,7 @@
 Slug: {{client-slug}}
 Created: {{YYYY-MM-DD}}
 Last updated: {{YYYY-MM-DD}}
-Intake status: {{complete | partial — missing: ...}}
+Intake status: {{complete | partial — missing: ... | prospect}}
 
 ## 1. Business basics
 

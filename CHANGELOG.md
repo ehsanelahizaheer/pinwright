@@ -1,5 +1,18 @@
 # Changelog
 
+## 1.3.0 — 2026-12-22
+
+### Added
+- `/pinwright:gbp-audit`: scores a Google Business Profile out of 100 on five checks of 20 points (missing services, primary category, review gaps, competitors, call blockers), fills a six-badge "what customers see" card (rating, open now, CALL NOW, services listed, reviews replied, photos fresh), ranks the fixes with the skill for each, drafts the top three (all with `--fix`) and adds a 30-day plan. Prospect mode audits a business from its name and city and saves a profile marked `prospect`. Saves Markdown plus JSON for the pitch report.
+- `/pinwright:pitch-report`: turns the GBP audit (and the baseline audit if recent) into a branded report for the business owner, with plain-language findings, a competitor table, and a plan that pitches GBP optimization plus up to three add-ons the findings support. Renders self-contained HTML (print to PDF) and Markdown in the client's language, right-to-left for Urdu, Arabic and similar. Numbers come only from the audit; no ranking guarantees; never sent without an explicit yes.
+- `skills/pitch-report/scripts/render_report.py` (standard library only) and `tests/test_render_report.py`.
+
+### Changed
+- `local-seo-auditor` and `/pinwright:audit`: the GBP section uses the five gbp-audit checks; its score is the gbp-audit total ÷ 10, and the gbp-audit files are saved for the pitch report.
+- `gbp-optimization`: hands over to `gbp-audit` for scored and prospect audits.
+- `client-intake`, conventions and the profile template: prospect profiles, and optional agency contact, logo, call-to-action link and services in `_agency.md`.
+- README, plugin and marketplace descriptions: twelve → fourteen skills.
+
 ## 1.2.0 — 2026-12-17
 
 ### Added
